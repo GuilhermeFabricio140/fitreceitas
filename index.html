@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitReceitas — Emagreça com Sabor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde: #2d6a4f;
+      --verde-claro: #52b788;
+      --verde-neon: #74c69d;
+      --laranja: #f4845f;
+      --creme: #fef9f0;
+      --creme-escuro: #f5ede0;
+      --escuro: #1a2e1f;
+      --texto: #2c3e2d;
+      --cinza: #7a8a7c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--creme);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(254,249,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(82,183,136,0.2);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--verde);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--laranja); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--texto);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--verde-claro); }
+    .nav-cta {
+      background: var(--verde);
+      color: white; border: none;
+      padding: 10px 22px; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .nav-cta:hover { background: var(--verde-claro); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 8% 60px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(244,132,95,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(82,183,136,0.15);
+      border: 1px solid rgba(82,183,136,0.4);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--verde); margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '🌿'; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--escuro);
+      margin-bottom: 20px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--verde-claro);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem; line-height: 1.7;
+      color: var(--cinza); margin-bottom: 36px;
+      max-width: 460px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--laranja);
+      color: white; border: none;
+      padding: 15px 32px; border-radius: 50px;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: all 0.25s;
+      font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 4px 20px rgba(244,132,95,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(244,132,95,0.45);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--verde); border: 2px solid var(--verde);
+      padding: 13px 28px; border-radius: 50px;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: all 0.25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-secondary:hover { background: var(--verde); color: white; }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900;
+      color: var(--verde);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--cinza); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .book-stack {
+      position: relative;
+      width: 320px; height: 400px;
+    }
+    .book-card {
+      position: absolute;
+      width: 220px; height: 290px;
+      border-radius: 12px;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+    .book-card:hover { transform: translateY(-8px) scale(1.02); }
+    .book-card:nth-child(1) {
+      background: linear-gradient(145deg, #1a3a2a, #2d6a4f);
+      top: 0; left: 0; transform: rotate(-5deg);
+    }
+    .book-card:nth-child(2) {
+      background: linear-gradient(145deg, #b35c37, #f4845f);
+      top: 30px; left: 60px; transform: rotate(2deg); z-index: 2;
+    }
+    .book-card:nth-child(3) {
+      background: linear-gradient(145deg, #1b4332, #52b788);
+      top: 80px; right: 0; transform: rotate(6deg);
+    }
+    .book-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem; font-weight: 700;
+      color: rgba(255,255,255,0.95);
+    }
+    .book-sub { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* floating badge */
+    .float-badge {
+      position: absolute; top: 20px; right: 0;
+      background: white;
+      border-radius: 12px; padding: 12px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      display: flex; align-items: center; gap: 10px;
+      animation: float 3s ease-in-out infinite;
+      z-index: 10;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-icon { font-size: 1.4rem; }
+    .float-text strong { display: block; font-size: 0.85rem; color: var(--escuro); }
+    .float-text span { font-size: 0.7rem; color: var(--cinza); }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center; margin-bottom: 60px;
+    }
+    .section-tag {
+      display: inline-block;
+      background: rgba(82,183,136,0.12);
+      color: var(--verde);
+      padding: 5px 14px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 900; line-height: 1.2;
+      color: var(--escuro);
+    }
+    h2 em { font-style: italic; color: var(--verde-claro); }
+    .section-desc {
+      font-size: 1rem; color: var(--cinza);
+      max-width: 540px; margin: 16px auto 0;
+      line-height: 1.7;
+    }
+
+    /* ── EBOOKS SECTION ── */
+    #ebooks { padding: 100px 8%; background: var(--creme); }
+
+    .ebooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .ebook-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .ebook-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+      border-color: var(--verde-claro);
+    }
+
+    .ebook-cover {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .ebook-cover-1 { background: linear-gradient(135deg, #1a3a2a 0%, #2d6a4f 50%, #52b788 100%); }
+    .ebook-cover-2 { background: linear-gradient(135deg, #7b3f00 0%, #b35c37 50%, #f4845f 100%); }
+    .ebook-cover-3 { background: linear-gradient(135deg, #1b4332 0%, #40916c 50%, #74c69d 100%); }
+
+    .ebook-cover::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.2));
+    }
+
+    .ebook-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--laranja); color: white;
+      padding: 4px 10px; border-radius: 50px;
+      font-size: 0.72rem; font-weight: 700;
+      z-index: 2;
+    }
+
+    .ebook-body { padding: 24px; }
+
+    .ebook-category {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--verde-claro); text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+
+    .ebook-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--escuro); margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .ebook-body p {
+      font-size: 0.88rem; color: var(--cinza);
+      line-height: 1.6; margin-bottom: 16px;
+    }
+
+    .ebook-includes {
+      list-style: none; margin-bottom: 20px;
+    }
+    .ebook-includes li {
+      font-size: 0.82rem; color: var(--texto);
+      padding: 4px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .ebook-includes li::before { content: '✓'; color: var(--verde-claro); font-weight: 700; }
+
+    .ebook-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 16px; border-top: 1px solid var(--creme-escuro);
+    }
+
+    .ebook-price { display: flex; flex-direction: column; }
+    .price-from { font-size: 0.75rem; color: var(--cinza); text-decoration: line-through; }
+    .price-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--verde);
+    }
+
+    .btn-comprar {
+      background: var(--verde);
+      color: white; border: none;
+      padding: 11px 20px; border-radius: 50px;
+      font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-comprar:hover { background: var(--verde-claro); }
+
+    /* ── COMO FUNCIONA ── */
+    #como-funciona {
+      padding: 100px 8%;
+      background: var(--escuro);
+      color: white;
+    }
+    #como-funciona .section-tag { color: var(--verde-neon); }
+    #como-funciona h2 { color: white; }
+    #como-funciona .section-desc { color: rgba(255,255,255,0.6); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; margin-top: 60px;
+    }
+
+    .step {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 28px 24px;
+      position: relative; transition: all 0.3s;
+    }
+    .step:hover {
+      background: rgba(82,183,136,0.1);
+      border-color: rgba(82,183,136,0.3);
+      transform: translateY(-4px);
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 900;
+      color: rgba(82,183,136,0.2);
+      line-height: 1; margin-bottom: 16px;
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .step h4 {
+      font-size: 1rem; font-weight: 600;
+      color: white; margin-bottom: 8px;
+    }
+    .step p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    /* ── PAGAMENTO ── */
+    #pagamento {
+      padding: 100px 8%;
+      background: var(--creme-escuro);
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      margin-top: 60px;
+    }
+
+    .payment-methods { display: flex; flex-direction: column; gap: 16px; }
+
+    .pay-method {
+      background: white; border-radius: 14px;
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: all 0.25s;
+    }
+    .pay-method:hover {
+      transform: translateX(6px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .pay-icon { font-size: 2rem; }
+    .pay-info strong { display: block; font-size: 0.95rem; color: var(--escuro); }
+    .pay-info span { font-size: 0.82rem; color: var(--cinza); }
+
+    .pay-badge {
+      margin-left: auto;
+      background: rgba(82,183,136,0.1);
+      color: var(--verde);
+      padding: 4px 10px; border-radius: 50px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+
+    .payment-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900;
+      color: var(--escuro); margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .payment-info p {
+      font-size: 0.95rem; color: var(--cinza);
+      line-height: 1.7; margin-bottom: 24px;
+    }
+
+    .security-badges {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .sec-badge {
+      display: flex; align-items: center; gap: 6px;
+      background: white; border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--cinza);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos { padding: 100px 8%; background: var(--creme); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .review {
+      background: white; border-radius: 16px;
+      padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    .review::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; font-weight: 900;
+      color: var(--verde-claro);
+      opacity: 0.3;
+      position: absolute; top: 10px; right: 20px;
+      line-height: 1;
+    }
+
+    .stars { color: #f4c430; font-size: 1rem; margin-bottom: 12px; }
+
+    .review p {
+      font-size: 0.9rem; color: var(--texto);
+      line-height: 1.7; margin-bottom: 20px;
+    }
+
+    .reviewer {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .av1 { background: linear-gradient(135deg, #2d6a4f, #52b788); }
+    .av2 { background: linear-gradient(135deg, #b35c37, #f4845f); }
+    .av3 { background: linear-gradient(135deg, #1b4332, #74c69d); }
+    .reviewer-name { font-size: 0.88rem; font-weight: 600; color: var(--escuro); }
+    .reviewer-loc { font-size: 0.75rem; color: var(--cinza); }
+
+    /* ── MODAL PAGAMENTO ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26,46,31,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: white; border-radius: 24px;
+      width: 100%; max-width: 520px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.3);
+      animation: slideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background: var(--escuro);
+      padding: 24px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: white;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.1); border: none;
+      width: 32px; height: 32px; border-radius: 50%;
+      color: white; font-size: 1.1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .modal-product {
+      background: var(--creme); padding: 16px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--creme-escuro);
+    }
+    .modal-product-name { font-size: 0.9rem; font-weight: 600; color: var(--escuro); }
+    .modal-product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900; color: var(--verde);
+    }
+
+    .modal-body { padding: 24px 28px; }
+
+    /* TABS */
+    .pay-tabs {
+      display: flex; gap: 8px; margin-bottom: 24px;
+      background: var(--creme); border-radius: 12px; padding: 6px;
+    }
+    .pay-tab {
+      flex: 1; background: transparent; border: none;
+      padding: 10px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--cinza);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .pay-tab.active {
+      background: white;
+      color: var(--verde);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* FORM */
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--texto); margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid #e0e7e2;
+      border-radius: 10px;
+      font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+      color: var(--texto); background: white;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--verde-claro); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* PIX */
+    #pix-panel { text-align: center; }
+    .pix-box {
+      background: var(--creme);
+      border-radius: 16px; padding: 28px;
+      border: 2px dashed rgba(82,183,136,0.4);
+    }
+    .pix-logo { font-size: 2.5rem; margin-bottom: 10px; }
+    .pix-qr {
+      width: 150px; height: 150px;
+      background: var(--escuro);
+      border-radius: 12px; margin: 16px auto;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .pix-key {
+      background: white; border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.82rem; color: var(--cinza);
+      border: 1px solid #e0e7e2;
+      cursor: pointer; transition: all 0.2s;
+      margin-top: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .pix-key:hover { background: var(--creme-escuro); }
+    .pix-note { font-size: 0.78rem; color: var(--cinza); margin-top: 12px; }
+
+    .btn-pagar {
+      width: 100%; background: var(--verde);
+      color: white; border: none;
+      padding: 16px; border-radius: 12px;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.25s;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 20px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-pagar:hover {
+      background: var(--verde-claro);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(82,183,136,0.35);
+    }
+
+    .modal-security {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 0.75rem; color: var(--cinza); margin-top: 12px;
+    }
+
+    /* SUCCESS STATE */
+    .success-panel {
+      text-align: center; padding: 40px 28px;
+      display: none;
+    }
+    .success-icon { font-size: 4rem; margin-bottom: 16px; }
+    .success-panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--verde); margin-bottom: 10px;
+    }
+    .success-panel p { font-size: 0.9rem; color: var(--cinza); line-height: 1.6; }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 24px;
+      background: var(--verde); color: white;
+      padding: 14px 28px; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-download:hover { background: var(--verde-claro); }
+
+    /* ── FAQ ── */
+    #faq { padding: 100px 8%; background: var(--creme-escuro); }
+
+    .faq-list { max-width: 680px; margin: 60px auto 0; }
+
+    .faq-item {
+      background: white; border-radius: 14px;
+      margin-bottom: 12px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .faq-q {
+      width: 100%; background: none; border: none;
+      padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.95rem; font-weight: 600;
+      color: var(--escuro); cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-align: left;
+    }
+
+    .faq-arrow { font-size: 1.2rem; transition: transform 0.25s; }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.open .faq-a { max-height: 200px; }
+
+    .faq-a p {
+      padding: 0 24px 20px;
+      font-size: 0.88rem; color: var(--cinza); line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--escuro); color: white;
+      padding: 60px 8% 30px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 14px; }
+    .footer-brand p {
+      font-size: 0.85rem; color: rgba(255,255,255,0.45);
+      line-height: 1.7; max-width: 280px;
+    }
+
+    .footer-col h5 {
+      font-size: 0.85rem; font-weight: 700;
+      color: white; margin-bottom: 16px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a {
+      font-size: 0.85rem; color: rgba(255,255,255,0.45);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--verde-neon); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 100px 6% 60px; gap: 40px; }
+      .hero-visual { order: -1; }
+      .book-stack { width: 260px; height: 320px; }
+      .book-card { width: 180px; height: 240px; }
+      .payment-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 20px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── UTILITY ── */
+    .hidden { display: none; }
+    .visible { display: block; }
+
+    /* Scroll reveal */
+    [data-reveal] {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌿 Fit<span>Receitas</span></div>
+  <ul class="nav-links">
+    <li><a href="#ebooks">eBooks</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('ebooks').scrollIntoView({behavior:'smooth'})">
+    Ver eBooks
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Receitas 100% Saudáveis</div>
+    <h1>Emagreça comendo<br>com <em>prazer</em> e<br>saúde de verdade</h1>
+    <p class="hero-sub">
+      Cardápios completos, receitas fitness deliciosas e planos alimentares pensados para você perder peso sem abrir mão do sabor.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('ebooks').scrollIntoView({behavior:'smooth'})">
+        🛒 Ver eBooks
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">
+        Como funciona
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">+2.400</div>
+        <div class="stat-label">Clientes satisfeitas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">150+</div>
+        <div class="stat-label">Receitas exclusivas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Avaliação média</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="float-badge">
+      <div class="float-icon">⚡</div>
+      <div class="float-text">
+        <strong>Acesso Imediato</strong>
+        <span>Receba após pagamento</span>
+      </div>
+    </div>
+    <div class="book-stack">
+      <div class="book-card">
+        <div class="book-emoji">🥗</div>
+        <div class="book-title">Detox 21 Dias</div>
+        <div class="book-sub">Receitas & Cardápio</div>
+      </div>
+      <div class="book-card">
+        <div class="book-emoji">🍳</div>
+        <div class="book-title">Fit para o Verão</div>
+        <div class="book-sub">Plano Completo</div>
+      </div>
+      <div class="book-card">
+        <div class="book-emoji">🥑</div>
+        <div class="book-title">Low Carb Gostoso</div>
+        <div class="book-sub">60 Receitas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EBOOKS -->
+<section id="ebooks">
+  <div class="section-header" data-reveal>
+    <div class="section-tag">Nossos eBooks</div>
+    <h2>Escolha seu plano de<br><em>emagrecimento</em></h2>
+    <p class="section-desc">Cada eBook é um guia completo com cardápio semanal, lista de compras, dicas e receitas prontas para transformar sua saúde.</p>
+  </div>
+
+  <div class="ebooks-grid">
+
+    <!-- EBOOK 1 -->
+    <div class="ebook-card" data-reveal>
+      <div class="ebook-cover ebook-cover-1">
+        <span>🥗</span>
+        <div class="ebook-badge">MAIS VENDIDO</div>
+      </div>
+      <div class="ebook-body">
+        <div class="ebook-category">Detox & Limpeza</div>
+        <h3>Detox 21 Dias — Reset Completo</h3>
+        <p>Um programa de 21 dias para desintoxicar o organismo, acelerar o metabolismo e perder até 6kg com saúde.</p>
+        <ul class="ebook-includes">
+          <li>Cardápio completo para 21 dias</li>
+          <li>60 receitas detox deliciosas</li>
+          <li>Lista de compras semanal</li>
+          <li>Guia de sucos e chás</li>
+          <li>Suporte por e-mail 30 dias</li>
+        </ul>
+        <div class="ebook-footer">
+          <div class="ebook-price">
+            <span class="price-from">R$ 97,00</span>
+            <span class="price-main">R$ 47,00</span>
+          </div>
+          <button class="btn-comprar" onclick="openModal('Detox 21 Dias — Reset Completo', 'R$ 47,00', '47.00')">
+            Comprar Agora
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EBOOK 2 -->
+    <div class="ebook-card" data-reveal>
+      <div class="ebook-cover ebook-cover-2">
+        <span>🍳</span>
+        <div class="ebook-badge">COMPLETO</div>
+      </div>
+      <div class="ebook-body">
+        <div class="ebook-category">Programa Fitness</div>
+        <h3>Fit para o Verão — Programa 60 Dias</h3>
+        <p>O programa mais completo para definir o corpo, perder gordura e ganhar disposição em apenas 2 meses.</p>
+        <ul class="ebook-includes">
+          <li>Cardápio para 60 dias</li>
+          <li>+100 receitas fitness</li>
+          <li>Plano de treinos básico</li>
+          <li>Tabela de substituições</li>
+          <li>Acesso a grupo exclusivo</li>
+        </ul>
+        <div class="ebook-footer">
+          <div class="ebook-price">
+            <span class="price-from">R$ 147,00</span>
+            <span class="price-main">R$ 79,00</span>
+          </div>
+          <button class="btn-comprar" onclick="openModal('Fit para o Verão — 60 Dias', 'R$ 79,00', '79.00')">
+            Comprar Agora
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EBOOK 3 -->
+    <div class="ebook-card" data-reveal>
+      <div class="ebook-cover ebook-cover-3">
+        <span>🥑</span>
+        <div class="ebook-badge">NOVIDADE</div>
+      </div>
+      <div class="ebook-body">
+        <div class="ebook-category">Low Carb</div>
+        <h3>Low Carb Gostoso — 60 Receitas</h3>
+        <p>Prove que dieta low carb pode ser deliciosa! 60 receitas práticas e saborosas para o dia a dia com poucos carboidratos.</p>
+        <ul class="ebook-includes">
+          <li>60 receitas low carb</li>
+          <li>Cardápio semanal de 4 semanas</li>
+          <li>Contagem de macros</li>
+          <li>Dicas de meal prep</li>
+          <li>Versões doces e salgadas</li>
+        </ul>
+        <div class="ebook-footer">
+          <div class="ebook-price">
+            <span class="price-from">R$ 67,00</span>
+            <span class="price-main">R$ 37,00</span>
+          </div>
+          <button class="btn-comprar" onclick="openModal('Low Carb Gostoso — 60 Receitas', 'R$ 37,00', '37.00')">
+            Comprar Agora
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-header" data-reveal>
+    <div class="section-tag">Processo Simples</div>
+    <h2>Como funciona<br><em>o acesso</em></h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.5)">Em menos de 2 minutos você já tem acesso ao seu material completo.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step" data-reveal>
+      <div class="step-num">01</div>
+      <div class="step-icon">📦</div>
+      <h4>Escolha seu eBook</h4>
+      <p>Selecione o programa que melhor se encaixa nos seus objetivos de saúde.</p>
+    </div>
+    <div class="step" data-reveal>
+      <div class="step-num">02</div>
+      <div class="step-icon">💳</div>
+      <h4>Faça o pagamento</h4>
+      <p>Pague com cartão de crédito, débito ou PIX. 100% seguro e criptografado.</p>
+    </div>
+    <div class="step" data-reveal>
+      <div class="step-num">03</div>
+      <div class="step-icon">📧</div>
+      <h4>Receba por e-mail</h4>
+      <p>Imediatamente após confirmação você recebe o link de download no e-mail.</p>
+    </div>
+    <div class="step" data-reveal>
+      <div class="step-num">04</div>
+      <div class="step-icon">🎯</div>
+      <h4>Comece a transformação</h4>
+      <p>Abra o PDF em qualquer dispositivo e comece já o seu novo estilo de vida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGAMENTO -->
+<section id="pagamento">
+  <div class="section-header" data-reveal>
+    <div class="section-tag">Formas de Pagamento</div>
+    <h2>Pague do jeito que<br><em>preferir</em></h2>
+  </div>
+
+  <div class="payment-grid">
+    <div class="payment-methods">
+      <div class="pay-method">
+        <div class="pay-icon">💳</div>
+        <div class="pay-info">
+          <strong>Cartão de Crédito</strong>
+          <span>Visa, Mastercard, Elo, Amex</span>
+        </div>
+        <div class="pay-badge">Até 12x</div>
+      </div>
+      <div class="pay-method">
+        <div class="pay-icon">💵</div>
+        <div class="pay-info">
+          <strong>Cartão de Débito</strong>
+          <span>Visa Electron, Maestro, Elo</span>
+        </div>
+        <div class="pay-badge">À vista</div>
+      </div>
+      <div class="pay-method">
+        <div class="pay-icon">📱</div>
+        <div class="pay-info">
+          <strong>PIX</strong>
+          <span>Aprovação imediata 24/7</span>
+        </div>
+        <div class="pay-badge">Instantâneo</div>
+      </div>
+    </div>
+
+    <div class="payment-info" data-reveal>
+      <h3>Compra 100% segura e garantida</h3>
+      <p>Utilizamos o Mercado Pago, a maior plataforma de pagamentos da América Latina. Seus dados são protegidos com criptografia SSL de ponta a ponta.</p>
+      <p>Oferecemos <strong>7 dias de garantia</strong>. Não ficou satisfeita? Devolvemos 100% do seu dinheiro sem perguntas.</p>
+      <div class="security-badges">
+        <div class="sec-badge">🔒 SSL 256-bit</div>
+        <div class="sec-badge">🛡️ Mercado Pago</div>
+        <div class="sec-badge">↩️ 7 dias garantia</div>
+        <div class="sec-badge">✅ LGPD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-header" data-reveal>
+    <div class="section-tag">Depoimentos</div>
+    <h2>Quem já <em>transformou</em><br>a vida com FitReceitas</h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review" data-reveal>
+      <div class="stars">★★★★★</div>
+      <p>Fiz o Detox 21 Dias e perdi 5kg! As receitas são super fáceis e gostosas, nunca imaginei que emagrecer pudesse ser tão prazeroso. Recomendo demais!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar av1">👩</div>
+        <div>
+          <div class="reviewer-name">Camila Rodrigues</div>
+          <div class="reviewer-loc">São Paulo, SP</div>
+        </div>
+      </div>
+    </div>
+    <div class="review" data-reveal>
+      <div class="stars">★★★★★</div>
+      <p>O programa Fit para o Verão mudou minha relação com a comida. Em 2 meses perdi 8kg e me sinto com muito mais energia. O acesso foi imediato, adorei!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar av2">👩‍🦱</div>
+        <div>
+          <div class="reviewer-name">Fernanda Costa</div>
+          <div class="reviewer-loc">Rio de Janeiro, RJ</div>
+        </div>
+      </div>
+    </div>
+    <div class="review" data-reveal>
+      <div class="stars">★★★★★</div>
+      <p>O eBook Low Carb é incrível! Nunca pensei que existia tantas opções gostosas sem carboidrato. Já indiquei para toda a família e estou no meu peso ideal!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar av3">👩‍🦰</div>
+        <div>
+          <div class="reviewer-name">Juliana Mendes</div>
+          <div class="reviewer-loc">Curitiba, PR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header" data-reveal>
+    <div class="section-tag">Dúvidas Frequentes</div>
+    <h2>Ficou com alguma<br><em>dúvida?</em></h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Como recebo o eBook após a compra?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Imediatamente após a confirmação do pagamento você recebe um e-mail com o link para download do PDF. O acesso é instantâneo para PIX e cartão de débito. Para cartão de crédito, em até 5 minutos.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        O eBook funciona no celular?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Sim! Os eBooks são em formato PDF e funcionam em qualquer dispositivo: celular, tablet, computador ou e-reader. Você pode ler online ou baixar para consultar offline quando quiser.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Existe garantia de devolução?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Sim! Oferecemos 7 dias de garantia incondicional. Se por qualquer motivo você não ficar satisfeita, basta nos enviar um e-mail que devolvemos 100% do valor pago, sem perguntas.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Posso parcelar no cartão de crédito?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Sim! Aceitamos parcelamento em até 12x no cartão de crédito (sujeito a juros da operadora). Também aceitamos cartão de débito e PIX para pagamento à vista.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        As receitas são para toda a família?
+        <span class="faq-arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Com certeza! As receitas são saudáveis e deliciosas para todas as idades. Toda a família pode se beneficiar de uma alimentação mais saudável e gostosa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">🌿 Fit<span>Receitas</span></div>
+      <p>Transformando vidas através de uma alimentação saudável, saborosa e acessível para todas as mulheres brasileiras.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Links</h5>
+      <ul>
+        <li><a href="#ebooks">eBooks</a></li>
+        <li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="mailto:contato@fitreceitas.com.br">contato@fitreceitas.com.br</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 FitReceitas. Todos os direitos reservados.</p>
+    <p>🔒 Pagamentos 100% seguros via Mercado Pago</p>
+  </div>
+</footer>
+
+<!-- MODAL PAGAMENTO -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+
+    <div id="paymentPanel">
+      <div class="modal-header">
+        <h3>💳 Finalizar Compra</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-product">
+        <div class="modal-product-name" id="modalProductName">—</div>
+        <div class="modal-product-price" id="modalProductPrice">—</div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tabs -->
+        <div class="pay-tabs">
+          <button class="pay-tab active" onclick="switchTab('credito', this)">💳 Crédito</button>
+          <button class="pay-tab" onclick="switchTab('debito', this)">💵 Débito</button>
+          <button class="pay-tab" onclick="switchTab('pix', this)">📱 PIX</button>
+        </div>
+
+        <!-- Cartão de Crédito -->
+        <div id="credito-panel">
+          <div class="form-group">
+            <label>Nome no cartão</label>
+            <input type="text" placeholder="CAMILA R SILVA" id="cardName" />
+          </div>
+          <div class="form-group">
+            <label>Número do cartão</label>
+            <input type="text" placeholder="0000 0000 0000 0000" id="cardNumber" maxlength="19" oninput="formatCard(this)" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Validade</label>
+              <input type="text" placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this)" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" maxlength="4" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail (para receber o eBook)</label>
+            <input type="email" placeholder="seu@email.com" id="emailCredito" />
+          </div>
+          <div class="form-group">
+            <label>CPF</label>
+            <input type="text" placeholder="000.000.000-00" maxlength="14" oninput="formatCpf(this)" />
+          </div>
+          <div class="form-group">
+            <label>Parcelas</label>
+            <select id="parcelas">
+              <option>1x sem juros</option>
+              <option>2x sem juros</option>
+              <option>3x sem juros</option>
+              <option>6x com juros</option>
+              <option>12x com juros</option>
+            </select>
+          </div>
+          <button class="btn-pagar" onclick="processPayment()">
+            🔒 Pagar com Segurança
+          </button>
+        </div>
+
+        <!-- Cartão de Débito -->
+        <div id="debito-panel" class="hidden">
+          <div class="form-group">
+            <label>Nome no cartão</label>
+            <input type="text" placeholder="CAMILA R SILVA" />
+          </div>
+          <div class="form-group">
+            <label>Número do cartão</label>
+            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Validade</label>
+              <input type="text" placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this)" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" maxlength="4" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail (para receber o eBook)</label>
+            <input type="email" placeholder="seu@email.com" />
+          </div>
+          <button class="btn-pagar" onclick="processPayment()">
+            🔒 Pagar com Débito
+          </button>
+        </div>
+
+        <!-- PIX -->
+        <div id="pix-panel" class="hidden">
+          <div class="pix-box">
+            <div class="pix-logo">💚 PIX</div>
+            <p style="font-size:0.85rem;color:var(--cinza);margin-top:8px;">Escaneie o QR Code ou copie a chave PIX</p>
+            <div class="pix-qr">📱</div>
+            <div class="pix-key" onclick="copyPix()">
+              <span>📋</span>
+              <span id="pixKeyText">fitreceitas@mercadopago.com.br</span>
+            </div>
+            <p class="pix-note">⚡ Aprovação em até 30 segundos. Funciona 24h por dia.</p>
+          </div>
+          <div class="form-group" style="margin-top:16px;">
+            <label>Seu e-mail (para receber o eBook)</label>
+            <input type="email" placeholder="seu@email.com" id="emailPix" />
+          </div>
+          <button class="btn-pagar" onclick="processPayment()">
+            ✅ Confirmar e Aguardar PIX
+          </button>
+        </div>
+
+        <div class="modal-security">
+          🔒 Pagamento seguro via Mercado Pago • SSL 256-bit
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-panel" id="successPanel">
+      <div class="success-icon">🎉</div>
+      <h3>Compra Realizada!</h3>
+      <p>Parabéns! Seu eBook foi liberado com sucesso.<br>Verifique seu e-mail para acessar o material.</p>
+      <a href="#" class="btn-download" id="downloadBtn">📥 Baixar meu eBook</a>
+      <p style="margin-top:16px;font-size:0.78rem;color:var(--cinza);">Não encontrou o e-mail? Verifique a caixa de spam.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Modal
+  let currentProduct = {};
+
+  function openModal(name, price, value) {
+    currentProduct = { name, price, value };
+    document.getElementById('modalProductName').textContent = name;
+    document.getElementById('modalProductPrice').textContent = price;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.getElementById('paymentPanel').style.display = 'block';
+    document.getElementById('successPanel').style.display = 'none';
+    document.body.style.overflow = 'hidden';
+    // Reset to credit tab
+    switchTab('credito', document.querySelector('.pay-tab'));
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  // Tabs
+  function switchTab(tab, btn) {
+    ['credito', 'debito', 'pix'].forEach(t => {
+      document.getElementById(t + '-panel').classList.add('hidden');
+    });
+    document.getElementById(tab + '-panel').classList.remove('hidden');
+    document.querySelectorAll('.pay-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Format helpers
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g, '').substring(0,16);
+    input.value = v.replace(/(.{4})/g, '$1 ').trim();
+  }
+  function formatExpiry(input) {
+    let v = input.value.replace(/\D/g, '').substring(0,4);
+    if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2);
+    input.value = v;
+  }
+  function formatCpf(input) {
+    let v = input.value.replace(/\D/g, '').substring(0,11);
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    input.value = v;
+  }
+
+  // Copy PIX
+  function copyPix() {
+    navigator.clipboard.writeText('fitreceitas@mercadopago.com.br').then(() => {
+      const el = document.getElementById('pixKeyText');
+      el.textContent = '✅ Chave copiada!';
+      setTimeout(() => { el.textContent = 'fitreceitas@mercadopago.com.br'; }, 2000);
+    });
+  }
+
+  // DEMO payment processing
+  // ⚠️  INTEGRAÇÃO REAL: Substitua esta função pela chamada ao SDK do Mercado Pago
+  // Docs: https://www.mercadopago.com.br/developers/pt/docs
+  function processPayment() {
+    const btn = document.querySelector('.btn-pagar:not(.hidden)');
+    const original = btn.innerHTML;
+    btn.innerHTML = '⏳ Processando...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      btn.innerHTML = original;
+      btn.disabled = false;
+      document.getElementById('paymentPanel').style.display = 'none';
+      document.getElementById('successPanel').style.display = 'block';
+      document.getElementById('downloadBtn').href = '#';
+    }, 2200);
+  }
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('revealed'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
